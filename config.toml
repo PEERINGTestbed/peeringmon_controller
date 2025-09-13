@@ -1,14 +1,14 @@
 asn = 47065
 router_id = "10.0.0.1"
-listen_port = 1709
+listen_port = 51001
 listen_addr = [ "0.0.0.0" ]
 
 prefixes = [ 
-{ id = 1, prefix = "184.164.250.0/24", asn = 47065 },
-{ id = 2, prefix = "184.164.251.0/24", asn = 47065 },
+{ id = 1, prefix = "184.164.254.0/24", asn = 47065 },
 ]
 
 sites = [
+{ id = 7, name = "ufmg01", neighbor = "100.71.128.1", asn = 47065 },
 { id = 5, name = "amsterdam01", neighbor = "100.69.128.1", asn = 47065 },
 { id = 16, name = "clemson01", neighbor = "100.80.128.1", asn = 47065 },
 { id = 6, name = "gatech01", neighbor = "100.70.128.1", asn = 47065 },
