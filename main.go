@@ -32,7 +32,7 @@ func init() {
 	flag.BoolVar(&debugFlag, "debug", false, "debug")
 	flag.BoolVar(&jsonLog, "json", false, "json logging")
 	flag.StringVar(&configPath, "config", "config.toml", "config file")
-	flag.IntVar(&cycleInterval, "i", 10, "cycle interval")
+	flag.IntVar(&cycleInterval, "i", 10, "cycle interval (minutes)")
 }
 
 func main() {
@@ -55,6 +55,12 @@ func main() {
 	}
 
 	bgpInit()
+
+	bgpStopWatcher, err := bgpWatch(context.Background())
+	if err != nil {
+		log.Fatal().Err(err).Msg("error starting bgp watcher")
+		return
+	}
 
 	log.Info().
 		Msg("Starting PEERINGMON Controller")
@@ -98,6 +104,7 @@ func main() {
 	shutdownCtx, shutdownRelease := context.WithTimeout(context.Background(), 10*time.Second)
 	defer shutdownRelease()
 
+	bgpStopWatcher()
 	if err := bgpStop(shutdownCtx); err != nil {
 		log.Fatal().Err(err).Msg("Failed to gracefully stop bgp instance")
 	}

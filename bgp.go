@@ -41,15 +41,22 @@ func bgpInit() {
 		log.Fatal().Err(err).Msg("Failed to start BGP server")
 	}
 
-	if err := s.WatchEvent(ctx, &api.WatchEventRequest{Peer: &api.WatchEventRequest_Peer{}}, func(r *api.WatchEventResponse) {
+	}
+
+func bgpWatch(ctx context.Context) (func(), error) {
+	var stop func()
+	err := s.WatchEvent(ctx, &api.WatchEventRequest{Peer: &api.WatchEventRequest_Peer{}}, func(r *api.WatchEventResponse) {
 		if p := r.GetPeer(); p != nil && p.Type == api.WatchEventResponse_PeerEvent_STATE {
 			log.Debug().
 				Str("src", "gobgp.peer").
 				Msg(p.String())
 		}
-	}); err != nil {
-		log.Fatal().Err(err).Msg("Failed to install watchEvent hook")
+	})
+	if err != nil {
+		return nil, err
 	}
+
+	return stop, nil
 }
 
 func bgpStop(ctx context.Context) error {
@@ -118,6 +125,8 @@ func prefixesInit() (prefixes []*Prefix) {
 	return
 }
 
+// TODO: Using the site name as a prometheus label can lead to high cardinality
+// and high memory usage. Consider using a different label with lower cardinality.
 func (p *Prefix) bgpAnnounce(site *ConfigSite) {
 	log.Info().
 		Str("site", site.Name).
