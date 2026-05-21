@@ -108,10 +108,17 @@ func (pf *Prefix) bgpAnnounce(site *config.ConfigSite) {
 		},
 		ApplyPolicy: &api.ApplyPolicy{
 			ImportPolicy: &api.PolicyAssignment{
-				Direction: api.PolicyDirection_IMPORT,
-				Policies: []*api.Policy{
-					{Name: "global-reject-all"},
-				},
+				// Direction: api.PolicyDirection_IMPORT,
+				// Policies: []*api.Policy{
+				// 	Name: "global-reject-all",
+				// 	Statements: []*api.Statement{
+				// 			Conditions: &api.Conditions{},
+				// 			Actions: &api.Actions{
+				// 				RouteAction: api.RouteAction_REJECT,
+				// 			},
+				// 		},
+				// 	},
+				// },
 				DefaultAction: api.RouteAction_REJECT,
 			},
 		},
