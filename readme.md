@@ -1,3 +1,0 @@
-# PeeringMon Controller
-under development
-
